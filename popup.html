@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChatGPT Bulk Delete</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Inline Selection</p>
+        <h1>ChatGPT Bulk Delete</h1>
+        <p class="subhead">Enable sidebar checkboxes from this popup, select chats in ChatGPT, then delete them from the in-page action bar.</p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Status</h2>
+          <p id="statusText">Open ChatGPT in the active tab to load sidebar controls.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-label">Discovered</span>
+            <strong id="discoveredCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Selected</span>
+            <strong id="selectedCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Deleted</span>
+            <strong id="deletedCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Failed</span>
+            <strong id="failedCount">0</strong>
+          </article>
+        </div>
+
+        <div class="sample-block">
+          <div class="sample-header">
+            <h3>Selected chats</h3>
+            <span id="sampleHint">No selection yet</span>
+          </div>
+          <ol id="sampleList" class="sample-list"></ol>
+        </div>
+
+        <div id="failureBlock" class="failure-block hidden">
+          <h3>Failures</h3>
+          <ul id="failureList" class="failure-list"></ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Actions</h2>
+          <p>Enable checkbox mode before selecting chats. Use refresh if ChatGPT rerenders and the sidebar controls disappear.</p>
+        </div>
+
+        <div class="actions actions-three">
+          <button id="toggleCheckboxesButton" class="button">Enable checkboxes</button>
+          <button id="refreshButton" class="button">Refresh sidebar controls</button>
+          <button id="cancelButton" class="button button-secondary">Cancel run</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>How To Use</h2>
+          <p>1. Open ChatGPT in the active tab.</p>
+          <p>2. Click <code>Enable checkboxes</code> in this popup.</p>
+          <p>3. Tick the checkboxes beside the chats you want to delete.</p>
+          <p>4. Click <code>Delete Selected</code> in the floating sidebar action bar.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

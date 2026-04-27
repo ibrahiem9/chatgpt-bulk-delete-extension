@@ -1,0 +1,15 @@
+{
+  "name": "chatgpt-bulk-delete-extension",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "publish:check-config": "node tools/publish/check-config.mjs",
+    "publish:zip": "node tools/publish/package-extension.mjs",
+    "publish:render-docs": "node tools/publish/render-public-docs.mjs",
+    "publish:launch-browser": "node tools/publish/launch-chromium.mjs",
+    "publish:webstore": "node tools/publish/fill-webstore.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.54.2"
+  }
+}

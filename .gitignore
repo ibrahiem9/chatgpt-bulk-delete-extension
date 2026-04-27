@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.chrome-webstore-profile/
+publish.config.local.json
+.DS_Store

@@ -1,0 +1,43 @@
+{
+  "storeName": "ChatGPT Bulk Delete",
+  "language": "en",
+  "category": "Productivity",
+  "shortDescription": "Select multiple chats in the ChatGPT sidebar, then delete the selected chats in one guided run.",
+  "detailedDescription": "ChatGPT Bulk Delete adds an opt-in selection mode to the ChatGPT sidebar so you can pick multiple chats and remove them in a single guided workflow.\n\nCore workflow:\n- Enable sidebar checkboxes from the extension popup.\n- Select the chats you want to remove.\n- Review the selected count and delete them from the in-page action bar.\n- Confirm the batch before the extension drives the native ChatGPT delete flow.\n\nWhat it does well:\n- Keeps checkbox mode off by default until you enable it.\n- Shows selected, deleted, and failed counts in the popup.\n- Uses the existing ChatGPT menu and confirmation flow instead of bypassing the UI.\n- Keeps state on the local device in Chrome extension storage only.\n\nCurrent limitations:\n- The extension depends on ChatGPT's DOM structure and may need updates if the sidebar UI changes.\n- Selection does not persist across full reloads or navigation.\n- Archived chats and project-specific flows are not supported yet.",
+  "notAffiliatedStatement": "This is an independent utility for chatgpt.com and chat.openai.com. It is not affiliated with or endorsed by OpenAI.",
+  "supportEmail": "REPLACE_WITH_SUPPORT_EMAIL_OR_FORM",
+  "privacyPolicyUrl": "https://example.com/privacy-policy.html",
+  "supportUrl": "https://example.com/support.html",
+  "homepageUrl": "https://example.com/",
+  "reviewerInstructions": [
+    "This extension only runs on https://chatgpt.com/* and https://chat.openai.com/*.",
+    "The reviewer must be logged into ChatGPT and have existing chats visible in the sidebar.",
+    "Open the extension popup and click Enable checkboxes before trying to select chats.",
+    "If the sidebar rerenders, click Refresh controls in the popup to re-inject the checkboxes."
+  ],
+  "privacy": {
+    "singlePurposeDescription": "This extension helps users selectively bulk-delete their own chats from the ChatGPT sidebar.",
+    "dataDisclosureNotes": [
+      "The extension reads visible conversation titles and conversation URLs from the ChatGPT sidebar so the user can select and delete chats.",
+      "The extension stores selection state and run status locally in Chrome extension storage.",
+      "The extension does not send chat titles, URLs, or any other user data to remote servers.",
+      "The extension does not sell or transfer user data."
+    ],
+    "permissionJustifications": {
+      "storage": "Stores extension settings, selection state, and delete-run status locally on the user's device.",
+      "tabs": "Detects the active ChatGPT tab and sends extension actions to that page.",
+      "hostPermissions": "Restricts the extension to ChatGPT pages so it can inject sidebar controls and run the delete workflow only where the feature is needed."
+    }
+  },
+  "browser": {
+    "remoteDebuggingPort": 9222,
+    "userDataDir": ".chrome-webstore-profile",
+    "headless": false,
+    "binaryPath": ""
+  },
+  "dashboard": {
+    "url": "https://chrome.google.com/webstore/devconsole",
+    "draftUrl": "",
+    "submitForReview": false
+  }
+}
